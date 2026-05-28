@@ -18,6 +18,70 @@
         .animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
         .loading-spine { border-top-color: #f43f5e; animation: spinner 0.6s linear infinite; }
         @keyframes spinner { to { transform: rotate(360deg); } }
+
+       /* CẤU HÌNH IN CHUẨN HOÁ - TRỌN VẸN TRÊN 1 TRANG PDF */
+        @media print {
+            /* Thiết lập kích thước trang in mặc định là dọc (portrait) và xóa viền lề thừa của trình duyệt */
+            @page {
+                size: portrait;
+                margin: 0;
+            }
+
+            /* Ẩn hoàn toàn tất cả các thẻ trên trang web để không chiếm diện tích */
+            body *, html, main, section, div {
+                visibility: hidden;
+                height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+            }
+
+            /* Thiết lập riêng cho khung chứa body khi in */
+            body {
+                visibility: hidden;
+                background: #ffffff !important;
+            }
+
+            /* Chỉ hiển thị duy nhất tấm thiệp được chọn và các thành phần con của nó */
+            .printing-card, .printing-card * {
+                visibility: visible;
+                height: auto !important;
+            }
+
+            /* Định dạng tấm thiệp biến thành trung tâm của trang giấy PDF */
+            .printing-card {
+                visibility: visible;
+                display: block !important;
+                
+                /* Căn giữa tuyệt đối dựa trên kích thước trang in */
+                position: fixed !important;
+                left: 50% !important;
+                top: 50% !important;
+                transform: translate(-50%, -50%) scale(1.4) !important; /* Phóng to vừa vặn khổ giấy */
+                transform-origin: center center !important;
+                
+                /* Thiết lập khung cố định cho thiệp khi ra giấy */
+                width: 450px !important;
+                max-width: 90% !important;
+                padding: 35px !important;
+                border: 2px solid #fca5a5 !important;
+                background-color: #fffafb !important;
+                border-radius: 20px !important;
+                box-shadow: none !important;
+                
+                /* Ép buộc trình duyệt hiển thị màu nền/khung của thiệp khi in */
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                page-break-inside: avoid !important;
+            }
+
+            /* Ẩn các nút bấm bổ trợ và ghim đính kèm để bản in sạch sẽ */
+            .print-btn, .thumbtack-icon {
+                display: none !important;
+                visibility: hidden !important;
+            }
+
+        }
     </style>
     <script type="text/javascript">
 function googleTranslateElementInit() {
@@ -55,64 +119,225 @@ function googleTranslateElementInit() {
             </div>
         </div>
 
-        <div class="border-t border-gray-100 overflow-x-auto scrollbar-none">
-            <nav class="max-w-7xl mx-auto px-4 flex space-x-2 md:space-x-4 py-2 justify-start md:justify-center whitespace-nowrap">
-                <button onclick="switchTab(event, 'gioi-thieu')" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all bg-rose-500 text-white shadow-sm data-lang" data-vi="Giới thiệu" data-en="About Me">Giới thiệu</button>
-                <button onclick="switchTab(event, 'luu-but-tab')" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 hover:bg-gray-100 data-lang" data-vi="Lưu Bút" data-en="Guestbook">Lưu Bút</button>
-                <button onclick="switchTab(event, 'hinh-anh-tab')" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 hover:bg-gray-100 data-lang" data-vi="Hình ảnh" data-en="Gallery">Hình ảnh</button>
-                <button onclick="switchTab(event, 'ki-niem-tab')" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 hover:bg-gray-100 data-lang" data-vi="Kỷ niệm" data-en="Memories">Kỷ niệm</button>
-                <button onclick="switchTab(event, 'ban-than-tab')" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 hover:bg-gray-100 data-lang" data-vi="Bạn thân nhất" data-en="Best Friends">Những người bạn</button>
-                <button onclick="switchTab(event, 'bai-hat-tab')" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 hover:bg-gray-100 data-lang" data-vi="Bài hát hay nghe" data-en="Songs">Bài hát hay nghe</button>
-                <button onclick="switchTab(event, 'giai-thuong-tab')" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 hover:bg-gray-100 data-lang" data-vi="Giải thưởng" data-en="Awards">Giải thưởng</button>
-                <button onclick="switchTab(event, 'hanh-trinh-tab')" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 hover:bg-gray-100 data-lang" data-vi="Hành trình học tập" data-en="Journey">Hành trình học tập</button>
-                <button onclick="switchTab(event, 'lien-he')" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 hover:bg-gray-100 data-lang" data-vi="Liên hệ" data-en="Contact">Liên hệ</button>
-            </nav>
-        </div>
+        <div class="border-b border-gray-100 bg-white/80 backdrop-blur-md sticky top-0 z-50 py-3">
+    <div class="max-w-7xl mx-auto px-4">
+        <nav class="flex items-center justify-start md:justify-center overflow-x-auto scrollbar-none gap-1.5 md:gap-2 p-1.5 bg-gray-50/80 rounded-xl whitespace-nowrap snap-x">
+            
+            <!-- Tab: Giới thiệu (Active) -->
+            <button onclick="switchTab(event, 'gioi-thieu')" 
+                class="tab-btn snap-center px-4 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-all duration-300 bg-rose-500 text-white shadow-md shadow-rose-500/20 transform active:scale-95 data-lang" 
+                data-vi="Giới thiệu" data-en="About Me">
+                Giới thiệu
+            </button>
+
+            <!-- Tab: Lưu Bút -->
+            <button onclick="switchTab(event, 'luu-but-tab')" 
+                class="tab-btn snap-center px-4 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-all duration-300 text-gray-600 hover:text-rose-500 hover:bg-white active:scale-95 data-lang" 
+                data-vi="Lưu Bút" data-en="Guestbook">
+                Lưu Bút
+            </button>
+
+            <!-- Tab: Hình ảnh -->
+            <button onclick="switchTab(event, 'hinh-anh-tab')" 
+                class="tab-btn snap-center px-4 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-all duration-300 text-gray-600 hover:text-rose-500 hover:bg-white active:scale-95 data-lang" 
+                data-vi="Hình ảnh" data-en="Gallery">
+                Hình ảnh
+            </button>
+
+            <!-- Tab: Kỷ niệm -->
+            <button onclick="switchTab(event, 'ki-niem-tab')" 
+                class="tab-btn snap-center px-4 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-all duration-300 text-gray-600 hover:text-rose-500 hover:bg-white active:scale-95 data-lang" 
+                data-vi="Kỷ niệm" data-en="Memories">
+                Kỷ niệm
+            </button>
+
+            <!-- Tab: Bạn thân -->
+            <button onclick="switchTab(event, 'ban-than-tab')" 
+                class="tab-btn snap-center px-4 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-all duration-300 text-gray-600 hover:text-rose-500 hover:bg-white active:scale-95 data-lang" 
+                data-vi="Bạn thân nhất" data-en="Best Friends">
+                Những người bạn
+            </button>
+
+            <!-- Tab: Bài hát -->
+            <button onclick="switchTab(event, 'bai-hat-tab')" 
+                class="tab-btn snap-center px-4 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-all duration-300 text-gray-600 hover:text-rose-500 hover:bg-white active:scale-95 data-lang" 
+                data-vi="Bài hát hay nghe" data-en="Songs">
+                Bài hát hay nghe
+            </button>
+
+            <!-- Tab: Giải thưởng -->
+            <button onclick="switchTab(event, 'giai-thuong-tab')" 
+                class="tab-btn snap-center px-4 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-all duration-300 text-gray-600 hover:text-rose-500 hover:bg-white active:scale-95 data-lang" 
+                data-vi="Giải thưởng" data-en="Awards">
+                Giải thưởng
+            </button>
+
+            <!-- Tab: Hành trình -->
+            <button onclick="switchTab(event, 'hanh-trinh-tab')" 
+                class="tab-btn snap-center px-4 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-all duration-300 text-gray-600 hover:text-rose-500 hover:bg-white active:scale-95 data-lang" 
+                data-vi="Hành trình học tập" data-en="Journey">
+                Hành trình học tập
+            </button>
+
+            <!-- Tab: Liên hệ -->
+            <button onclick="switchTab(event, 'lien-he')" 
+                class="tab-btn snap-center px-4 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-all duration-300 text-gray-600 hover:text-rose-500 hover:bg-white active:scale-95 data-lang" 
+                data-vi="Liên hệ" data-en="Contact">
+                Liên hệ
+            </button>
+
+        </nav>
+    </div>
+</div>
     </header>
 
     <main class="max-w-6xl mx-auto px-4 py-8">
 
-        <section id="gioi-thieu" class="tab-content active bg-white rounded-2xl p-6 md:p-10 shadow-xl">
-            <div class="flex flex-col md:flex-row items-center gap-8">
-                <img src="https://www.image2url.com/r2/default/images/1779208531448-7fcc6e23-9df8-4317-a3c1-17f0a0d40902.jpg" class="w-48 h-48 rounded-full object-cover border-4 border-rose-400 shadow-md">
-                <div>
-                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Xin chào, mình là Vũ Tạo 👋</h2>
-                    <p class="text-rose-500 font-semibold mb-4 data-lang" data-vi="Học sinh lớp 12 & Nhà phát triển Web" data-en="Grade 12 Student & Web Developer">Nguyễn Vũ Tạo</p>
-                    <p class="text-gray-600 leading-relaxed data-lang" 
-                       data-vi="Chào mừng bạn đến với lưu bút của mình. Trang web này đọc dữ liệu trực tiếp theo thời gian thực từ Google Sheets." 
-                       data-en="Welcome to my guestbook. This website reads real-time data directly from Google Sheets.">
-Mình sinh ngày 27/11/2008, một ngày cuối thu chớm đông, lớn lên từ những hàng cây, bờ lúa của làng Kẹm, xã Minh Đức, thị xã Việt Yên, tỉnh Bắc Giang. Mảnh đất quê hương hiền hòa ấy đã nuôi dưỡng trong mình một tâm hồn khá tự do và tràn đầy cảm xúc.
-Nếu ai đó hỏi mình thích gì, mình sẽ kể về những buổi chiều lặng yên ngắm nhìn thiên nhiên, nhìn mây trời thay áo, nghe tiếng gió thì thầm qua kẽ lá. Những lúc ấy, cảm xúc trong mình lại đong đầy và biến thành những vần thơ – nơi mình gửi gắm những suy nghĩ ngô nghê nhưng chân thành của tuổi học trò. Bên cạnh một tâm hồn mộng mơ, mình còn là một người thích khám phá thế giới qua những trang sách, tìm kiếm những góc nhìn mới và thử thách bản thân ở những tựa game đầy kịch tính để rèn luyện tư duy.
-Mình luôn mở lòng để kết bạn mới, lắng nghe những câu chuyện thú vị từ mọi người xung quanh, bởi mỗi người đi qua cuộc đời đều là một mảnh ghép ý nghĩa.
-✨ Chào mừng bạn đến với thế giới nhỏ của mình! Trang lưu bút này không chỉ là nơi lưu giữ những mảnh kỷ niệm, những năm tháng học trò đáng nhớ, mà còn là chiếc cầu nối để chúng ta hiểu nhau hơn. Cảm ơn bạn đã ghé chơi, hãy để lại vài dòng cảm xúc ở tab "Lưu Bút" nhé! ❤️
+        <section id="gioi-thieu" class="tab-content active bg-white rounded-3xl p-6 md:p-12 shadow-[0_10px_50px_rgba(244,63,94,0.08)] border border-gray-50 overflow-hidden relative">
+    
+    <!-- Decor Background -->
+    <div class="absolute -top-24 -right-24 w-48 h-48 bg-rose-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-violet-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+
+    <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 md:gap-12 relative z-10">
+        
+        <!-- Cụm Avatar -->
+        <div class="flex-shrink-0 relative group">
+            <div class="absolute inset-0 bg-gradient-to-tr from-rose-400 to-orange-300 rounded-full blur-md opacity-75 group-hover:opacity-100 transition duration-500 group-hover:scale-105"></div>
+            <div class="relative w-44 h-44 md:w-52 md:h-52 rounded-full p-1.5 bg-white shadow-xl">
+                <img src="https://www.image2url.com/r2/default/images/1779208531448-7fcc6e23-9df8-4317-a3c1-17f0a0d40902.jpg" 
+                     class="w-full h-full rounded-full object-cover" 
+                     alt="Nguyễn Vũ Tạo">
+            </div>
+            <span class="absolute bottom-2 right-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full border-2 border-white shadow-sm animate-pulse">
+                Online
+            </span>
+        </div>
+
+        <!-- Khối Nội Dung -->
+        <div class="flex-1 text-center lg:text-left">
+            <!-- Tên & Chức danh -->
+            <h2 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-rose-600 mb-2 tracking-tight">
+                Xin chào, mình là Vũ Tạo 👋
+            </h2>
+            
+            <p class="text-rose-500 font-bold text-lg mb-6 tracking-wide data-lang" 
+               data-vi="Nguyễn Vũ Tạo" 
+               data-en="Nguyen Vu Tao">
+               Nguyễn Vũ Tạo
+            </p>
+
+            <!-- Khung Thẻ Thông Tin Nhanh (Badges) -->
+            <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 mb-6">
+                <span class="inline-flex items-center gap-1.5 bg-rose-50 text-rose-600 font-semibold text-xs md:text-sm px-3.5 py-1.5 rounded-xl border border-rose-100/60">
+                    🎂 27/11/2008
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 font-semibold text-xs md:text-sm px-3.5 py-1.5 rounded-xl border border-amber-100/60">
+                    📍 Việt Yên, Bắc Giang
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-600 font-semibold text-xs md:text-sm px-3.5 py-1.5 rounded-xl border border-indigo-100/60">
+                    📚 Lớp 12 (K58)
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-sky-50 text-sky-600 font-semibold text-xs md:text-sm px-3.5 py-1.5 rounded-xl border border-sky-100/60">
+                    🎓 Học sinh trường THPT Việt Yên số 1  
+                </span>
+            </div>
+
+            <!-- Bài viết giới thiệu chính -->
+            <div class="text-gray-600 space-y-4 text-sm md:text-base leading-relaxed text-justify md:text-left">
+                
+                <p class="data-lang" 
+                   data-vi="Mình sinh ngày 27/11/2008, một ngày cuối thu chớm đông, lớn lên từ những hàng cây, bờ lúa của làng Kẹm, xã Minh Đức, thị xã Việt Yên, tỉnh Bắc Giang. Mảnh đất quê hương hiền hòa ấy đã nuôi dưỡng trong mình một tâm hồn khá tự do và tràn đầy cảm xúc."
+                   data-en="I was born on November 27, 2008, growing up in Viet Yen, Bac Giang. This peaceful homeland has nurtured a free and emotional soul inside me.">
+                    Mình sinh ngày 27/11/2008, một ngày cuối thu chớm đông, lớn lên từ những hàng cây, bờ lúa của làng Kẹm, xã Minh Đức, thị xã Việt Yên, tỉnh Bắc Giang. Mảnh đất quê hương hiền hòa ấy đã nuôi dưỡng trong mình một tâm hồn khá tự do và tràn đầy cảm xúc.
+                </p>
+
+                <!-- Đoạn trích dẫn văn thơ (Đã sửa font sang đồng bộ hệ thống để tránh lỗi phông) -->
+                <div class="my-5 p-4 bg-gradient-to-r from-rose-50/50 to-transparent border-l-4 border-rose-400 rounded-r-xl italic text-gray-700 font-medium tracking-wide shadow-sm data-lang"
+                     data-vi="&quot;Nếu ai đó hỏi mình thích gì, mình sẽ kể về những buổi chiều lặng yên ngắm nhìn thiên nhiên, nhìn mây trời thay áo, nghe tiếng gió thì thầm qua kẽ lá. Những lúc ấy, cảm xúc trong mình lại đong đầy và biến thành những vần thơ – nơi mình gửi gắm những suy nghĩ ngô nghê nhưng chân thành của tuổi học trò.&quot;"
+                     data-en="&quot;If someone asks what I like, I will tell them about quiet afternoons watching nature... Those moments fill me with emotions that turn into poetry.&quot;">
+                    "Nếu ai đó hỏi mình thích gì, mình sẽ kể về những buổi chiều lặng yên ngắm nhìn thiên nhiên, nhìn mây trời thay áo, nghe tiếng gió thì thầm qua kẽ lá. Những lúc ấy, cảm xúc trong mình lại đong đầy và biến thành những vần thơ – nơi mình gửi gắm những suy nghĩ ngô nghê nhưng chân thành của tuổi học trò."
+                </div>
+
+                <p class="data-lang"
+                   data-vi="Bên cạnh một tâm hồn mộng mơ, mình còn là một người thích khám phá thế giới qua những trang sách, tìm kiếm những góc nhìn mới và thử thách bản thân ở những tựa game đầy kịch tính để rèn luyện tư duy. Mình luôn mở lòng để kết bạn mới, lắng nghe những câu chuyện thú vị từ mọi người xung quanh, bởi mỗi người đi qua cuộc đời đều là một mảnh ghép ý nghĩa."
+                   data-en="Besides a dreamy soul, I am also a person who loves discovering the world through books, seeking new perspectives, and challenging myself in dramatic games to train my thinking.">
+                    Bên cạnh một tâm hồn mộng mơ, mình còn là một người thích khám phá thế giới qua những trang sách, tìm kiếm những góc nhìn mới và thử thách bản thân ở những tựa game đầy kịch tính để rèn luyện tư duy. Mình luôn mở lòng để kết bạn mới, lắng nghe những câu chuyện thú vị từ mọi người xung quanh, bởi mỗi người đi qua cuộc đời đều là một mảnh ghép ý nghĩa.
+                </p>
+
+                <!-- Khung Kêu Gọi Hành Động (CTA Box) -->
+                <div class="mt-6 p-4 rounded-2xl bg-gray-50 border border-gray-100/80 text-sm flex items-start gap-3 data-lang"
+                     data-vi="✨ Chào mừng bạn đến với thế giới nhỏ của mình! Trang lưu bút này không chỉ là nơi lưu giữ những mảnh kỷ niệm, những năm tháng học trò đáng nhớ, mà còn là chiếc cầu nối để chúng ta hiểu nhau hơn. Cảm ơn bạn đã ghé chơi, hãy để lại vài dòng cảm xúc ở tab Lưu Bút nhé! ❤️"
+                     data-en="✨ Welcome to my little world! This website is a bridge to connect us. Thank you for visiting, please leave your thoughts in the Guestbook tab! ❤️">
+                    <span class="text-xl mt-0.5">✨</span>
+                    <p class="text-gray-500 leading-normal">
+                        Chào mừng bạn đến với thế giới nhỏ của mình! Trang lưu bút này không chỉ là nơi lưu giữ những mảnh kỷ niệm, những năm tháng học trò đáng nhớ, mà còn là chiếc cầu nối để chúng ta hiểu nhau hơn. Cảm ơn bạn đã ghé chơi, hãy để lại vài dòng cảm xúc ở tab <strong class="text-rose-500 font-semibold">"Lưu Bút"</strong> nhé! ❤️
                     </p>
                 </div>
-            </div>
-        </section>
 
-        <section id="luu-but-tab" class="tab-content bg-white rounded-2xl p-6 md:p-10 shadow-xl">
-            <h3 class="text-2xl font-bold mb-2 text-gray-800 data-lang" data-vi="Dòng Lưu Bút Kỷ Niệm" data-en="Guestbook">Dòng Lưu Bút Kỷ Niệm</h3>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
-                <div class="lg:col-span-1 bg-rose-50/50 p-6 rounded-2xl border border-rose-100 h-fit">
-                    <h4 class="font-bold text-lg mb-4 text-rose-600 data-lang" data-vi="Để Lại Lời Nhắn" data-en="Write a Message">Để Lại Lời Nhắn</h4>
-                    <form id="guestbookForm" onsubmit="submitLuuBut(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 uppercase mb-1 data-lang" data-vi="Tên của bạn *" data-en="Your Name *">Tên của bạn *</label>
-                            <input type="text" id="guestName" required class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:border-rose-400 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-600 uppercase mb-1 data-lang" data-vi="Nội dung lưu bút *" data-en="Message *">Nội dung lưu bút *</label>
-                            <textarea id="guestMsg" required rows="4" class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:border-rose-400 text-sm"></textarea>
-                        </div>
-                        <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-bold py-2.5 rounded-xl text-sm shadow-md hover:opacity-95 transition data-lang" data-vi="Gửi vào Google Sheets" data-en="Send to Google Sheets">Gửi vào Google Sheets</button>
-                    </form>
-                </div>
-                <div class="lg:col-span-2">
-                    <div id="luuButContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        </div>
-                </div>
             </div>
-        </section>
+        </div>
+    </div>
+</section>
+
+        <section id="luu-but-tab" class="tab-content bg-white rounded-3xl p-6 md:p-12 shadow-[0_10px_50px_rgba(244,63,94,0.08)] border border-gray-50">
+    <div class="border-b border-gray-100 pb-4 mb-6">
+        <h3 class="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-rose-600 tracking-tight data-lang" 
+            data-vi="Dòng Lưu Bút Kỷ Niệm" 
+            data-en="Memories Guestbook">
+            Dòng Lưu Bút Kỷ Niệm
+        </h3>
+        <p class="text-xs md:text-sm text-gray-400 mt-1 data-lang"
+           data-vi="Nơi lưu giữ những lời nhắn, kỷ niệm và cảm xúc của chúng ta."
+           data-en="A place to keep our messages, memories, and emotions.">
+           Nơi lưu giữ những lời nhắn, kỷ niệm và cảm xúc của chúng ta.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div class="lg:col-span-1 bg-rose-50/40 p-6 rounded-2xl border border-rose-100/60 h-fit sticky top-24">
+            <h4 class="font-bold text-lg mb-4 text-rose-600 flex items-center gap-2 data-lang" 
+                data-vi="Để Lại Lời Nhắn" 
+                data-en="Write a Message">
+                ✍️ Để Lại Lời Nhắn
+            </h4>
+            
+            <form id="guestbookForm" onsubmit="submitLuuBut(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 data-lang" 
+                           data-vi="Tên của bạn *" 
+                           data-en="Your Name *">
+                           Tên của bạn *
+                    </label>
+                    <input type="text" id="guestName" required 
+                           class="w-full px-4 py-2.5 bg-white text-gray-800 rounded-xl border border-gray-200 focus:outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100 transition-all text-sm font-medium">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 data-lang" 
+                           data-vi="Nội dung lưu bút *" 
+                           data-en="Message *">
+                           Nội dung lưu bút *
+                    </label>
+                    <textarea id="guestMsg" required rows="4" 
+                              class="w-full px-4 py-2.5 bg-white text-gray-800 rounded-xl border border-gray-200 focus:outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100 transition-all text-sm font-medium resize-none"></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn" 
+                        class="w-full bg-gradient-to-r from-rose-500 via-rose-600 to-amber-500 text-white font-bold py-3 rounded-xl text-sm shadow-md shadow-rose-500/20 hover:opacity-95 transform active:scale-[0.98] transition-all duration-150 data-lang" 
+                        data-vi="Gửi vào Google Sheets" 
+                        data-en="Send to Google Sheets">
+                        Gửi vào hệ thống
+                </button>
+            </form>
+        </div>
+
+        <div class="lg:col-span-2">
+            <div id="luuButContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                </div>
+        </div>
+    </div>
+</section>
 <section id="hinh-anh-tab" class="tab-content bg-white rounded-2xl p-6 md:p-10 shadow-xl">
             <h3 class="text-2xl font-bold mb-6 text-gray-800">Hình ảnh khoảnh khắc</h3>
             <div id="hinhAnhContainer" class="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-4"></div>
@@ -261,9 +486,8 @@ Mình luôn mở lòng để kết bạn mới, lắng nghe những câu chuyệ
     </main>
 
     <script>
-        // CHÚ Ý: Thay đường dẫn URL dưới đây bằng URL Apps Script bạn nhận được ở Bước 1
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLjzMj0fgg87PqolWZ8ZT9JzXcaojWEpTbUKamMCJs_p71U8QtKW750oIGXEVnLoZaZA/exec";
-let currentLang = 'vi';
+        let currentLang = 'vi';
 
         // Hàm xử lý chuyển Tab mượt mà
         function switchTab(event, tabId) {
@@ -287,10 +511,9 @@ let currentLang = 'vi';
             });
         }
 
-        // Tải dữ liệu từ Google Sheets (Đã sửa lỗi chống lưu bộ nhớ đệm trình duyệt)
+        // Tải dữ liệu từ Google Sheets
         async function fetchGoogleSheetsData() {
             try {
-                // Thêm thời gian thực vào URL để buộc trình duyệt luôn lấy dữ liệu mới nhất
                 const response = await fetch(SCRIPT_URL + '?nocache=' + new Date().getTime());
                 if (!response.ok) {
                     throw new Error(`Mã phản hồi từ Google: ${response.status}`);
@@ -298,7 +521,6 @@ let currentLang = 'vi';
                 const data = await response.json();
                 renderData(data);
                 
-                // Ẩn màn hình Loading sau khi tải xong dữ liệu
                 const overlay = document.getElementById('loadingOverlay');
                 if (overlay) overlay.classList.add('opacity-0', 'pointer-events-none');
             } catch (error) {
@@ -306,17 +528,17 @@ let currentLang = 'vi';
                 alert("Không thể đồng bộ dữ liệu! Hãy đảm bảo bạn đã dùng URL bản Triển khai mới nhất và cấu hình quyền truy cập thành 'Anyone'.");
             }
         }
-// Hàm mở phóng to ảnh
+
+        // Hàm mở phóng to ảnh
         function openImageModal(imgElement) {
             const modal = document.getElementById('imageModal');
             const modalImg = document.getElementById('modalImg');
             
             if (modal && modalImg) {
-                modalImg.src = imgElement.src; // Lấy link ảnh vừa click gán vào modal
+                modalImg.src = imgElement.src;
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 
-                // Tạo hiệu ứng mượt mà khi mở
                 setTimeout(() => {
                     modal.classList.remove('opacity-0');
                     modalImg.classList.remove('scale-95');
@@ -335,123 +557,143 @@ let currentLang = 'vi';
                 modalImg.classList.remove('scale-100');
                 modalImg.classList.add('scale-95');
                 
-                // Đợi hiệu ứng ẩn chạy xong rồi mới ẩn hẳn
                 setTimeout(() => {
                     modal.classList.remove('flex');
                     modal.classList.add('hidden');
                 }, 300);
             }
         }
+
+        // HÀM XỬ LÝ IN TỪNG THIỆP RIÊNG BIỆT
+        function printSingleCard(buttonElement) {
+            // Tìm đến thẻ div chứa toàn bộ thông tin tấm thiệp đó
+            const card = buttonElement.closest('.guestbook-card');
+            if (!card) return;
+
+            // Thêm class đánh dấu tấm thiệp này sẽ được in
+            card.classList.add('printing-card');
+
+            // Gọi lệnh in của trình duyệt
+            window.print();
+
+            // Sau khi cửa sổ in đóng lại (hoặc đã in xong), gỡ bỏ class đánh dấu ra để giao diện trở lại bình thường
+            card.classList.remove('printing-card');
+        }
+
         // Hàm xử lý hiển thị dữ liệu từ các hàng trong Google Trang tính lên giao diện Web
         function renderData(rows) {
-    // Hàm xử lý tự động chuyển đổi link Google Drive sang định dạng hiển thị ảnh trực tiếp (Direct Link)
-    // Hàm xử lý tự động chuyển đổi link Google Drive sang định dạng hiển thị ảnh trực tiếp (Direct Link)
-function getDirectDriveLink(url) {
-    if (!url) return '';
-    var cleanUrl = url.toString().trim();
-    
-    if (cleanUrl.includes('drive.google.com')) {
-        // Sử dụng Biểu thức chính quy (Regex) để cắt ID, không phân biệt chữ D hoa hay d thường
-        var match = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/i);
-        if (match && match[1]) {
-            return 'https://drive.google.com/uc?export=view&id=' + match[1];
+            function getDirectDriveLink(url) {
+                if (!url) return '';
+                var cleanUrl = url.toString().trim();
+                
+                if (cleanUrl.includes('drive.google.com')) {
+                    var match = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/i);
+                    if (match && match[1]) {
+                        return 'https://drive.google.com/uc?export=view&id=' + match[1];
+                    }
+                    
+                    if (cleanUrl.includes('?id=')) {
+                        var idParam = cleanUrl.split('?id=')[1].split('&')[0];
+                        return 'https://drive.google.com/uc?export=view&id=' + idParam;
+                    }
+                }
+                return cleanUrl;
+            }
+
+            const luuButCont = document.getElementById('luuButContainer');
+            const hinhAnhCont = document.getElementById('hinhAnhContainer');
+            const kiNiemCont = document.getElementById('kiNiemContainer');
+            const banThanCont = document.getElementById('banThanContainer');
+            const baiHatCont = document.getElementById('baiHatContainer');
+            const giaiThuongCont = document.getElementById('giaiThuongContainer');
+            const hanhTrinhCont = document.getElementById('hanhTrinhContainer');
+
+            const rotations = ['rotate-1', '-rotate-1', 'rotate-2', '-rotate-2'];
+
+            rows.forEach((row, index) => {
+                // 1. Đọc cột K và L: Kết xuất dòng Lưu bút dạng note giấy dán tường (Có thêm nút In)
+                if (row["Tên viết lưu bút"] && row["Nội dung lưu bút"] && luuButCont) {
+                    const randRot = rotations[index % rotations.length];
+                    luuButCont.innerHTML += `
+                        <div class="guestbook-card bg-amber-50 p-5 pb-12 rounded-xl shadow-sm border border-amber-100 transform ${randRot} relative animate-fadeIn group">
+                            <div class="thumbtack-icon absolute top-2 right-2 text-amber-400 text-xs"><i class="fa-solid fa-thumbtack"></i></div>
+                            <p class="text-sm text-gray-700 italic">"${row["Nội dung lưu bút"]}"</p>
+                            <div class="mt-4 pt-2 border-t border-amber-200/60 flex justify-between text-xs font-bold text-amber-800">
+                                <span>${row["Tên viết lưu bút"]}</span>
+                            </div>
+                            <!-- Nút bấm in thiệp, ẩn mặc định và hiện lên khi di chuột (hover) vào thiệp -->
+                            <button onclick="printSingleCard(this)" class="print-btn absolute bottom-2 right-2 bg-rose-500 hover:bg-rose-600 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-sm flex items-center gap-1">
+                                <i class="fa-solid fa-print"></i> In thiệp
+                            </button>
+                        </div>`;
+                }
+
+                // 2. Đọc cột A: Hình ảnh chung kỉ niệm lớp
+                if (row["Hình ảnh"] && hinhAnhCont) {
+                    let imgUrl = getDirectDriveLink(row["Hình ảnh"]);
+                    hinhAnhCont.innerHTML += `
+                        <div class="break-inside-avoid bg-white p-2 rounded-xl border border-gray-100 shadow-sm mb-4 inline-block w-full">
+                            <img src="${imgUrl}" 
+                                 onclick="openImageModal(this)" 
+                                 class="w-full h-auto rounded-lg hover:scale-[1.02] transition duration-300 cursor-zoom-in"
+                                 onerror="this.src='https://s13.gifyu.com/images/b7Gbs.png'">
+                        </div>`;
+                }
+
+                // 3. Đọc cột B & C: Danh sách Kỷ niệm
+                if (row["Tên kỷ niệm"] && kiNiemCont) {
+                    let imgUrl = getDirectDriveLink(row["Link ảnh kỷ niệm"]);
+                    kiNiemCont.innerHTML += `
+                        <div class="p-4 bg-white rounded-xl border-l-4 border-rose-500 shadow-sm flex flex-col sm:flex-row gap-4 items-start animate-fadeIn">
+                            ${imgUrl ? `<img src="${imgUrl}" class="w-20 h-20 object-cover rounded-lg flex-shrink-0" onerror="this.style.display='none'">` : ''}
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-base">${row["Tên kỷ niệm"]}</h4>
+                            </div>
+                        </div>`;
+                }
+
+                // 4. Đọc cột D & E: Thành viên Bạn thân thiết
+                if (row["Tên bạn thân"] && banThanCont) {
+                    let imgUrl = getDirectDriveLink(row["Link ảnh bạn thân"]);
+                    const defaultAvatar = "https://s13.gifyu.com/images/b7Gbs.png";
+                    
+                    banThanCont.innerHTML += `
+                        <div class="bg-white rounded-xl p-4 text-center border shadow-sm animate-fadeIn">
+                            <img src="${imgUrl || defaultAvatar}" 
+                                 onclick="openImageModal(this)" 
+                                 class="w-20 h-20 rounded-full mx-auto object-cover mb-3 border-2 border-amber-400 cursor-zoom-in hover:scale-105 transition duration-300" 
+                                 onerror="this.src='${defaultAvatar}'">
+                            <h4 class="font-bold text-gray-700 text-sm mt-1">${row["Tên bạn thân"]}</h4>
+                        </div>`;
+                }
+
+                // 5. Đọc cột F: Liên kết Âm nhạc
+                if (row["Link bài"] && baiHatCont) {
+                    baiHatCont.innerHTML += `
+                        <a href="${row["Link bài"]}" target="_blank" class="flex items-center justify-between p-4 bg-white border rounded-xl shadow-sm hover:bg-rose-50/30 transition group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-rose-500 rounded-lg flex items-center justify-center text-white"><i class="fa-solid fa-play"></i></div>
+                                <div><h4 class="font-bold text-sm text-gray-800">Bài hát kỷ niệm</h4><p class="text-xs text-gray-400">Click để mở liên kết nhạc</p></div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 text-xs"></i>
+                        </a>`;
+                }
+
+                // 6. Đọc cột G: Giải thưởng vinh danh
+                if (row["Tên giải thưởng"] && giaiThuongCont) {
+                    giaiThuongCont.innerHTML += `
+                        <div class="flex gap-4 p-4 border bg-white rounded-xl shadow-sm animate-fadeIn">
+                            <div class="text-amber-500 text-2xl flex-shrink-0"><i class="fa-solid fa-trophy"></i></div>
+                            <h4 class="font-bold text-gray-700 text-sm flex items-center">${row["Tên giải thưởng"]}</h4>
+                        </div>`;
+                }
+            });
         }
-        
-        // Trường hợp link chứa ID dạng ?id=ID
-        if (cleanUrl.includes('?id=')) {
-            var idParam = cleanUrl.split('?id=')[1].split('&')[0];
-            return 'https://drive.google.com/uc?export=view&id=' + idParam;
-        }
-    }
-    return cleanUrl; // Nếu là link ảnh từ nguồn khác (Unsplash, Imgur...) thì giữ nguyên
-}
 
-    const luuButCont = document.getElementById('luuButContainer');
-    const hinhAnhCont = document.getElementById('hinhAnhContainer');
-    const kiNiemCont = document.getElementById('kiNiemContainer');
-    const banThanCont = document.getElementById('banThanContainer');
-    const baiHatCont = document.getElementById('baiHatContainer');
-    const giaiThuongCont = document.getElementById('giaiThuongContainer');
-    const hanhTrinhCont = document.getElementById('hanhTrinhContainer');
+        // Gọi nạp dữ liệu khi mở trang
+        fetchGoogleSheetsData();
 
-    const rotations = ['rotate-1', '-rotate-1', 'rotate-2', '-rotate-2'];
-
-    rows.forEach((row, index) => {
-        // 1. Đọc cột K và L: Kết xuất dòng Lưu bút dạng note giấy dán tường
-        if (row["Tên viết lưu bút"] && row["Nội dung lưu bút"] && luuButCont) {
-            const randRot = rotations[index % rotations.length];
-            luuButCont.innerHTML += `
-                <div class="bg-amber-50 p-5 rounded-xl shadow-sm border border-amber-100 transform ${randRot} relative animate-fadeIn">
-                    <div class="absolute top-2 right-2 text-amber-400 text-xs"><i class="fa-solid fa-thumbtack"></i></div>
-                    <p class="text-sm text-gray-700 italic">"${row["Nội dung lưu bút"]}"</p>
-                    <div class="mt-4 pt-2 border-t border-amber-200/60 flex justify-between text-xs font-bold text-amber-800">
-                        <span>${row["Tên viết lưu bút"]}</span>
-                    </div>
-                </div>`;
-        }
-
-      // 2. Đọc cột A: Hình ảnh chung kỉ niệm lớp (Kiểu Masonry tự nhiên + Phóng to khi click)
-if (row["Hình ảnh"] && hinhAnhCont) {
-    let imgUrl = getDirectDriveLink(row["Hình ảnh"]);
-    hinhAnhCont.innerHTML += `
-        <div class="break-inside-avoid bg-white p-2 rounded-xl border border-gray-100 shadow-sm mb-4 inline-block w-full">
-            <img src="${imgUrl}" 
-                 onclick="openImageModal(this)" 
-                 class="w-full h-auto rounded-lg hover:scale-[1.02] transition duration-300 cursor-zoom-in"
-                 onerror="this.src='https://s13.gifyu.com/images/b7Gbs.png'">
-        </div>`;
-}
-        // 3. Đọc cột B & C: Danh sách Kỷ niệm có ảnh đi kèm
-        if (row["Tên kỷ niệm"] && kiNiemCont) {
-            let imgUrl = getDirectDriveLink(row["Link ảnh kỷ niệm"]);
-            kiNiemCont.innerHTML += `
-                <div class="p-4 bg-white rounded-xl border-l-4 border-rose-500 shadow-sm flex flex-col sm:flex-row gap-4 items-start animate-fadeIn">
-                    ${imgUrl ? `<img src="${imgUrl}" class="w-20 h-20 object-cover rounded-lg flex-shrink-0" onerror="this.style.display='none'">` : ''}
-                    <div>
-                        <h4 class="font-bold text-gray-800 text-base">${row["Tên kỷ niệm"]}</h4>
-                    </div>
-                </div>`;
-        }
-
-        // 4. Đọc cột D & E: Thành viên Bạn thân thiết (Tích hợp phóng to avatar khi click)
-if (row["Tên bạn thân"] && banThanCont) {
-    let imgUrl = getDirectDriveLink(row["Link ảnh bạn thân"]);
-    const defaultAvatar = "https://s13.gifyu.com/images/b7Gbs.png";
-    
-    banThanCont.innerHTML += `
-        <div class="bg-white rounded-xl p-4 text-center border shadow-sm animate-fadeIn">
-            <img src="${imgUrl || defaultAvatar}" 
-                 onclick="openImageModal(this)" 
-                 class="w-20 h-20 rounded-full mx-auto object-cover mb-3 border-2 border-amber-400 cursor-zoom-in hover:scale-105 transition duration-300" 
-                 onerror="this.src='${defaultAvatar}'">
-            <h4 class="font-bold text-gray-700 text-sm mt-1">${row["Tên bạn thân"]}</h4>
-        </div>`;
-}
-
-        // 5. Đọc cột F: Liên kết Âm nhạc bài hát yêu thích
-        if (row["Link bài"] && baiHatCont) {
-            baiHatCont.innerHTML += `
-                <a href="${row["Link bài"]}" target="_blank" class="flex items-center justify-between p-4 bg-white border rounded-xl shadow-sm hover:bg-rose-50/30 transition group">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-rose-500 rounded-lg flex items-center justify-center text-white"><i class="fa-solid fa-play"></i></div>
-                        <div><h4 class="font-bold text-sm text-gray-800">Bài hát kỷ niệm</h4><p class="text-xs text-gray-400">Click để mở liên kết nhạc</p></div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 text-xs"></i>
-                </a>`;
-        }
-
-        // 6. Đọc cột G: Giải thưởng vinh danh
-        if (row["Tên giải thưởng"] && giaiThuongCont) {
-            giaiThuongCont.innerHTML += `
-                <div class="flex gap-4 p-4 border bg-white rounded-xl shadow-sm animate-fadeIn">
-                    <div class="text-amber-500 text-2xl flex-shrink-0"><i class="fa-solid fa-trophy"></i></div>
-                    <h4 class="font-bold text-gray-700 text-sm flex items-center">${row["Tên giải thưởng"]}</h4>
-                </div>`;
-        }
-    });
-}
-
-        // Hàm xử lý gửi dữ liệu Lưu bút mới lên Trang tính (Đã cấu hình lại tương thích CORS)
+        // Hàm xử lý gửi dữ liệu Lưu bút mới lên Trang tính
         async function submitLuuBut(event) {
             event.preventDefault();
             
@@ -461,17 +703,14 @@ if (row["Tên bạn thân"] && banThanCont) {
 
             if (!nameInput.value.trim() || !msgInput.value.trim()) return;
 
-            // Đóng gói dữ liệu dạng URLSearchParams để giải quyết triệt để lỗi "Failed to fetch"
             const formData = new URLSearchParams();
             formData.append('tenLuuBut', nameInput.value.trim());
             formData.append('noiDungLuuBut', msgInput.value.trim());
 
-            // Vô hiệu hóa nút để tránh gửi trùng lặp dữ liệu
             submitBtn.disabled = true;
             submitBtn.innerText = currentLang === 'vi' ? "Đang gửi đi..." : "Sending...";
 
             try {
-                // Gửi dữ liệu bằng phương thức POST chuẩn hóa Content-Type
                 await fetch(SCRIPT_URL, {
                     method: 'POST',
                     body: formData,
@@ -480,37 +719,33 @@ if (row["Tên bạn thân"] && banThanCont) {
                     }
                 });
 
-                // Hiển thị trực tiếp ngay lập tức lên web để mang lại trải nghiệm mượt mà
                 const luuButCont = document.getElementById('luuButContainer');
                 if (luuButCont) {
                     const newNote = document.createElement('div');
-                    newNote.className = "bg-rose-50 p-5 rounded-xl shadow-sm border border-rose-100 transform rotate-1 relative animate-fadeIn";
+                    newNote.className = "guestbook-card bg-rose-50 p-5 pb-12 rounded-xl shadow-sm border border-rose-100 transform rotate-1 relative animate-fadeIn group";
                     newNote.innerHTML = `
-                        <div class="absolute top-2 right-2 text-rose-400 text-xs"><i class="fa-solid fa-thumbtack"></i></div>
+                        <div class="thumbtack-icon absolute top-2 right-2 text-rose-400 text-xs"><i class="fa-solid fa-thumbtack"></i></div>
                         <p class="text-sm text-gray-700 italic">"${msgInput.value.trim()}"</p>
                         <div class="mt-4 pt-2 border-t border-rose-200/60 flex justify-between text-xs font-bold text-rose-800">
                             <span>${nameInput.value.trim()}</span>
-                            <span class="text-[10px] text-gray-400 italic font-normal">Vừa xong</span>
-                        </div>`;
+                        </div>
+                        <button onclick="printSingleCard(this)" class="print-btn absolute bottom-2 right-2 bg-rose-500 hover:bg-rose-600 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-sm flex items-center gap-1">
+                            <i class="fa-solid fa-print"></i> In thiệp
+                        </button>`;
                     luuButCont.insertBefore(newNote, luuButCont.firstChild);
                 }
 
-                // Reset nội dung các ô nhập
                 nameInput.value = '';
                 msgInput.value = '';
-                alert("Đã gửi thành công! Dòng lưu bút đã được đồng bộ trực tiếp vào Google Sheets.");
+                alert("Gửi lưu bút thành công!");
             } catch (error) {
-                console.error("Lỗi khi đẩy dữ liệu lên Google Sheets:", error);
-                alert("Gửi dữ liệu thất bại. Hãy kiểm tra lại đường truyền mạng hoặc liên kết Script của bạn.");
+                console.error("Lỗi gửi dữ liệu:", error);
+                alert("Có lỗi xảy ra khi gửi dữ liệu lên Google Sheets.");
             } finally {
-                // Kích hoạt lại nút bấm
                 submitBtn.disabled = false;
                 submitBtn.innerText = currentLang === 'vi' ? "Gửi vào Google Sheets" : "Send to Google Sheets";
             }
         }
-
-        // Tự động kích hoạt tải dữ liệu khi trang web được nạp xong cấu trúc DOM
-        window.addEventListener('DOMContentLoaded', fetchGoogleSheetsData);
     </script>
 </body>
 </html>
